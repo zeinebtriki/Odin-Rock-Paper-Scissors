@@ -4,9 +4,57 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
-    <p>Open console to see how the game went</p>
-    <script src="script.js"></script>
+    <div class="header">
+        <div class="logo-name">
+            <img src="images/rock-paper-scissors.png" alt="logo" height="100px">
+            <span>Rock Paper Scissors</span>
+        </div>
+
+
+        <div class="instructions">
+            Choose your moves wisely!
+        </div>
+    </div>
+
+    <div class="game">
+        
+        <div class="player-choices">
+            <button class="choice" id="rock"><img src="images/rock.png" alt="rock"></button>
+            <button class="choice" id="paper"><img src="images/paper.png" alt="paper"></button>
+            <button class="choice" id="scissors"><img src="images/scissors.png" alt="scissors"></button>
+        </div>
+
+    </div>
+
+    <div class="results-info">
+
+        <div class="results current">
+            <div class="results-content">
+                <div class="results-title">Current round's results:</div>
+                <div class="results-subtext">Play first!</div>
+            </div>
+
+        </div>
+        <div class="results total">
+            <div class="results-content">
+                <div class="results-title">Total rounds results:</div>
+                <div class="results-subtext">Play first!</div>
+            </div>
+        </div>
+   </div> 
+    
+
+    <div class="footer">
+        <div>
+         Page created by : <a href="https://github.com/zeinebtriki" target="_blank"> Zeineb Triki</a>
+        </div>
+         <a href="https://www.flaticon.com/free-icons/rock-paper-scissors" title="rock paper scissors icons" target="_blank">Rock paper scissors icons created by Magnific - Flaticon</a>
+    </div>
+
+   
 </body>
 </html>
