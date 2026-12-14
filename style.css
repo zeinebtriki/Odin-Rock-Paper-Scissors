@@ -12,6 +12,7 @@ body{
     display: flex;
     flex-direction: column; 
     min-height: 100%;
+    justify-content: space-between;
 }
 
 .logo-name{
@@ -41,7 +42,7 @@ body{
     display : flex;
     flex-direction: column;
     justify-content: center;
-    padding : 100px;
+    padding : 40px;
 }
 
 .instructions{
@@ -84,7 +85,7 @@ button:hover{
     text-align: center;
     padding : 40px;
     font-weight: 300;
-    margin-top: auto;
+    /*margin-top: auto;*/
     display: flex;
     justify-content: space-between;
 }
@@ -100,7 +101,8 @@ a:hover{
 
 .results{
     flex-grow: 1;
-
+    display:flex;
+    align-items: stretch;
 }
 .current{
     padding-left: 15%;
@@ -110,13 +112,19 @@ a:hover{
     padding-right: 15%;
 }
 
+.final{
+    padding : 25px 15% 20px;
+    font-size: 40px;
+    text-align: center;
+}
+
 .results-title{
     font-weight: bolder;
 }
 
 .results-subtext{
     font-weight: 300;
-    font-size: 20px;
+    font-size: 25px;
 }
 
 .results-content{
@@ -125,6 +133,7 @@ a:hover{
     align-items: center;
     background-color: #30021c;  
     color : white; 
+    flex: 1;
     
 }
 
@@ -132,7 +141,10 @@ a:hover{
     display: flex;
     justify-content: space-between;
     gap: 25px;
+    
 }
+
+
 
 
 

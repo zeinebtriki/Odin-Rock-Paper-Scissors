@@ -1,3 +1,15 @@
+let humanScore = 0;
+let computerScore = 0;
+
+const choiceButtons = document.querySelectorAll(".choice");
+
+choiceButtons.forEach ((b)=> b.addEventListener('click' , playRound));
+
+const humanScoreText = document.querySelector("#humanScore");
+const computerScoreText = document.querySelector("#computerScore");
+const currentResultText = document.querySelector("#current-result");
+
+const resultsInfo = document.querySelector(".results-info");
 
 function getComputerChoice () {
     let choice = Math.floor(Math.random()*3);
@@ -11,13 +23,11 @@ function getComputerChoice () {
         return "scissors";
 }
 
-function getHumanChoice() {
-    let userInput = prompt("rock , paper or scissors?");
-    return userInput;
-}
 
-function playRound(humanChoice, computerChoice) {
-    humanChoice = humanChoice.toLowerCase();
+function playRound(e) {
+    humanChoice = e.currentTarget.id;
+    console.log('human choice'+ humanChoice);
+    computerChoice = getComputerChoice();
     let message;
     if (humanChoice == computerChoice){
         message = "Tie! You both picked " + humanChoice;
@@ -46,7 +56,29 @@ function playRound(humanChoice, computerChoice) {
         }
     }
 
-    return message;
+    updateResults(message);
+}
+
+function updateResults(message){
+
+    humanScore += updateScoreHuman(message);
+    computerScore += updateScoreComputer(message);
+    
+    
+    currentResultText.textContent = message;
+    humanScoreText.textContent = humanScore;
+    computerScoreText.textContent = computerScore;
+
+    currentResultText.parentElement.appendChild(currentResultText);
+    humanScoreText.parentElement.appendChild(humanScoreText);
+    computerScoreText.parentElement.appendChild(computerScoreText);
+    
+    if(humanScore==5 || computerScore==5){
+        
+        choiceButtons.forEach ((b)=> b.removeEventListener('click' , playRound));
+        showResults(humanScore,computerScore);
+    }
+
 }
 
 function updateScoreComputer(message){
@@ -63,43 +95,31 @@ function updateScoreHuman(message){
         return 0;
 }
 
+//function to show the final results
 function showResults(humanScore,computerScore){
+    const finalResults = document.createElement("div");
+    const container = document.createElement("div");
+    container.className="results final";
+    finalResults.className = "results-content";
     console.log("Final results : ");
     console.log("Your score : " + humanScore);
     console.log("Computer's score' : " + computerScore);
 
     if (humanScore > computerScore)
-        console.log("Congrats you win!");
+        finalResults.textContent = "Congrats you win!";
+
     else if (humanScore < computerScore)
-        console.log("Oops you lose!");
+        finalResults.textContent = "Oops you lose!";
     else
-        console.log("Tie!");
-    console.log("Game finished! Exiting...")
-}
+        finalResults.textContent = "Tie";
+    
+    resultsInfo.textContent = '';
+    container.appendChild(finalResults);
+    resultsInfo.appendChild(container);
 
-function playGame(nbGames) {
-    let humanScore = 0;
-    let computerScore = 0;
 
-    let outcome;
-
-    let humanSelection;
-    let computerSelection;
-
-    for(let i = 1 ; i <= nbGames ; i++){
-        humanSelection = getHumanChoice();
-        computerSelection = getComputerChoice();
-        console.log("Round "+i+" : Computer chose " + computerSelection + " VS You chose " + humanSelection);
-
-        outcome = playRound(humanSelection, computerSelection);
-        alert(outcome);
-        humanScore += updateScoreHuman(outcome);
-        computerScore += updateScoreComputer(outcome);
-    }
-
-    showResults(humanScore,computerScore);
 }
 
 
 
-playGame(5);
+
