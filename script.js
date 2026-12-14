@@ -26,8 +26,9 @@ function getComputerChoice () {
 
 function playRound(e) {
     humanChoice = e.currentTarget.id;
-    console.log('human choice'+ humanChoice);
+    console.log('human choice : '+ humanChoice);
     computerChoice = getComputerChoice();
+    console.log('compter choice : '+ computerChoice);
     let message;
     if (humanChoice == computerChoice){
         message = "Tie! You both picked " + humanChoice;
@@ -99,23 +100,28 @@ function updateScoreHuman(message){
 function showResults(humanScore,computerScore){
     const finalResults = document.createElement("div");
     const container = document.createElement("div");
+    const section = document.createElement("div");
     container.className="results final";
     finalResults.className = "results-content";
+    section.className = "results-info";
+
     console.log("Final results : ");
     console.log("Your score : " + humanScore);
     console.log("Computer's score' : " + computerScore);
 
+    const msg =  "Refresh the page to play again.";
+
     if (humanScore > computerScore)
-        finalResults.textContent = "Congrats you win!";
+        finalResults.textContent = "Congrats you win! " + msg;
 
     else if (humanScore < computerScore)
-        finalResults.textContent = "Oops you lose!";
+        finalResults.textContent = "Oops you lose! " + msg;
     else
-        finalResults.textContent = "Tie";
+        finalResults.textContent = "Tie! " + msg;
     
-    resultsInfo.textContent = '';
     container.appendChild(finalResults);
-    resultsInfo.appendChild(container);
+    section.appendChild(container);
+    resultsInfo.insertAdjacentElement('afterend', section); 
 
 
 }
